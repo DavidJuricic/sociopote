@@ -1,0 +1,28 @@
+{{>header}}
+<main>
+    <h1>Connectez-vous</h1>
+    {{>alert}}
+    <form action="/login" method="post">
+        {{>antiCsrfHiddenInput}}
+        <div class="mb-3">
+            {{!-- <label for="InputEmail1" class="form-label">adresse email</label> --}}
+            <input name="email" type="email" class="form-control" id="InputEmail1" aria-describedby="emailHelp" 
+                max="120" required placeholder="Adresse email" autocomplete="email">
+        </div>
+        <div class="mb-3">
+            <input name="password" type="password" id="inputPassword5" class="form-control" aria-describedby="passwordHelpBlock" min="8" max="20" 
+            required placeholder="Mot de passe" autocomplete="current-password" autocomplete="current-password">
+            {{#if_equal bddUser.login_attempts attemptLimit}}
+                {{#if attemptLimit}}
+                    <div class="form-text">Veuillez attendre 1 minute avant de réessayer de vous connecter.</div>
+                {{/if}}
+            {{else}}
+                {{#if bddUser.login_attempts}}
+                    <div class="form-text">il vous reste {{subtract attemptLimit bddUser.login_attempts}} tentatives avant d'être bloqué 1 minute.</div>
+                {{/if}}
+            {{/if_equal}}
+        </div>
+        <button type="submit" class="btn btn-primary" >Envoyer</button>
+    </form>
+    <a href="/recover-login"><button class="btn btn-link" >J'ai oublié mon mot de passe</button></a>
+</main>

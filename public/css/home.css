@@ -1,0 +1,17 @@
+body{
+    background-image:linear-gradient(134deg, rgba(255, 255, 255, 0.752) 0%, rgba(255,255,255,0) 49%, rgba(255, 255, 255, 0.84) 100%), url("/images/home1.jpg");
+    height:500px;
+    /* background-size: cover;
+    background-repeat: no-repeat;
+    background-position: relative; */
+    background-size: cover;
+    background-position: top; 
+    background-repeat:repeat;
+    
+}
+#credit{
+    position:absolute;
+    top:96%;
+    font-size:xx-small;
+    color:rgb(158, 158, 158)
+}

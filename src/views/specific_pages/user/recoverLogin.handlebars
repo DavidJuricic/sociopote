@@ -1,0 +1,20 @@
+{{>header}}
+<main>
+    <h1>Réinitialisation du mot de passe</h1>
+    {{>alert}}
+    <form action="/recover-login" method="post">
+        {{>antiCsrfHiddenInput}}
+        <div class="mb-3">
+            <label for="InputEmail1" class="form-label">Nous allons vous envoyer courriel avec un lien pour réinitialiser votre mot de passe</label>
+            <input name="email" type="email" class="form-control" id="InputEmail1" aria-describedby="emailHelp" 
+                max="120" required placeholder="Adresse email">
+        </div>
+        <div class="mb-3">
+            <label for="captchaResult" class="form-label">Veuillez résoudre à l'opération suivante : " {{captcha}} "</label>
+            <input name="captchaResult" class="form-control" id="captchaResult" type="number"
+                min="-8" max="81" required placeholder="">
+        </div>
+        <input type="hidden" name="captcha" value="{{captcha}}">
+        <button type="submit" class="btn btn-primary" >Envoyer</button>
+    </form>
+</main>

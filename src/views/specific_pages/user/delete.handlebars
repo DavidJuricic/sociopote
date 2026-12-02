@@ -1,0 +1,32 @@
+{{>header}}
+<main>
+    <h1>Suppression du compte</h1>
+    {{>alert}}
+    <form action="/my-profile/delete" method="post" id="passwordForm">
+        {{>antiCsrfHiddenInput}}
+        <input type="hidden" name="ui" id="champCache" value="{{ui}}">
+        <div class="border p-3 mb-3">
+            <p class="my-3">Pour valider la suppression de votre compte, veuillez s'il vous plait entrer votre mot de passe.</p>
+            <label for="inputPassword1" class="form-label">Entrez votre mot de passe :</label>
+            <input name="password" type="password" id="inputPassword1" class="form-control" aria-describedby="passwordHelpBlock" min="8" max="20" 
+                required>
+
+            <label for="inputPassword2" class="form-label">Entrez de nouveau votre mot de passe :</label>
+            <input type="password" id="inputPassword2" class="form-control" aria-describedby="passwordHelpBlock" min="8" max="20" 
+                required>
+            <div id="passwordHelpBlock" class="form-text"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" >Envoyer</button>
+    </form>
+</main>
+<script>
+    document.getElementById('passwordForm').addEventListener('submit', function(event) {
+        const password1 = document.getElementById('inputPassword1').value;
+        const password2 = document.getElementById('inputPassword2').value;
+        if (password1 !== password2) {
+            alert("Les mots de passe ne correspondent pas. Veuillez réessayer.");
+            event.preventDefault(); // Bloque la soumission du formulaire
+        }
+    });
+</script>

@@ -1,0 +1,23 @@
+{{>header}}
+<main>
+  <!-- 1. Afficher une variable -->
+  <h1>Bienvenue</h1>
+  {{>alert}}
+  <!-- 2. Utiliser une condition -->
+  {{#if user}}
+    <p>Bienvenue, {{user}}!</p>
+  {{else}}
+    <p>Connectez-vous pour voir votre profil.</p>
+  {{/if}}
+
+  <!-- 3. Itérer sur un tableau -->
+  <ul>
+    {{#if patients}}
+      {{#each patients}}
+        <li>{{this.firstname}}</li>
+      {{/each}}
+    {{else}}
+      <p>Pas de patients.</p>
+    {{/if}}
+  </ul>
+</main>

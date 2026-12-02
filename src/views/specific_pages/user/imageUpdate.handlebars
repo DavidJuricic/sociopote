@@ -1,0 +1,148 @@
+{{>header}}
+<main>
+    <h1>Votre logo et votre signature</h1>
+    {{>alert}}
+    <h2>Mettez à jour votre logo</h2>
+    <p><i class="fa-solid fa-circle-info text-success"></i> Il est préférable d'avoir une image de 320px de large et de
+        300px de haut, et elle doit faire moins de 1 Mo.</p>
+    <div class="d-flex">  
+        <div>
+            <p>Dimensions de l'image selectionnée : <span id="logoDimensionsSpan"></span></p>
+            <form action="/my-profile/image-update" method="post" class="border p-3" id="logoForm" style=""
+                enctype="multipart/form-data">
+                {{>antiCsrfHiddenInput}}
+                <input type="hidden" name="type" value="logo">
+                <input name="image" id="logoInput" type="file" accept=".jpg, .jpeg, .png, .bpm, .svg">
+                <div style="width:322px">
+                    <img class="mt-1 mb-1" id="logoSelectedImg" style="width:100%; border: dashed 1px grey;" src="">
+                </div>
+                <button type="submit" class="btn btn-primary">Envoyer</button>
+            </form>
+        </div>
+        <div class="ms-5">
+            <p>Logo actuel :</p>
+            <div style="width:322px;">
+                <img src="/uploads/logo/{{user.id}}.png" alt="logo" width="100%">
+            </div>
+        </div>
+    </div>  
+    <h2 class="mt-5">Mettez à jour votre signature</h2>   
+    <p><i class="fa-solid fa-circle-info text-success"></i> Il est préférable d'avoir une image de 1000px de large et de
+        400px de haut, et elle doit faire moins de 1 Mo.</p>
+    <div class="d-flex">
+        <div>
+            <p>Dimensions de l'image selectionnée : <span id="signatureDimensionsSpan"></span></p>
+            <form action="/my-profile/image-update" method="post" class="border p-3" id="signatureForm" style=""
+                enctype="multipart/form-data">
+                {{>antiCsrfHiddenInput}}
+                <input type="hidden" name="type" value="signature">
+                <input name="image" id="signatureInput" type="file" accept=".jpg, .jpeg, .png, .bpm, .svg">
+                <div style="width:322px">
+                    <img class="mt-1 mb-1" id="signatureSelectedImg" style="width:100%; border: dashed 1px grey;" src="">
+                </div>
+                <button type="submit" class="btn btn-primary">Envoyer</button>
+                <div><i class="fa-solid fa-lightbulb text-success"></i><em>Les images sont stockées de façon sécurisée.</em></div>
+                <div><em>Personne d'autre que vous-même ne peut y avoir accès.</em></div>
+            </form>
+        </div>
+        <div class="ms-5">
+            <p>Signature actuelle :</p>
+            <div style="width:130px;">
+                <img src="/uploads/signature/{{user.id}}.png" alt="logo" width="100%">
+            </div>
+        </div>
+    </div>
+    <a class="btn btn-secondary mt-1 mb-2" href="/my-profile">Retour à votre profil</a>
+</main>
+<script>
+    //logo
+    const logoInput = document.getElementById('logoInput')
+    const logoSelectedImg = document.getElementById('logoSelectedImg');
+    const logoDimensionsSpan = document.getElementById('logoDimensionsSpan');
+    const logoForm = document.getElementById('logoForm');
+    let isLogoTooBig=false
+    logoInput.addEventListener('click', e => {
+        const alertMessage = document.getElementById('alertMessage')
+        if(alertMessage){
+            alertMessage.remove()
+        }
+    })
+    logoInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (file) {
+            const fileSize = Math.round((e.target.files[0].size / 1024) * 100) / 100;
+            let sizeWarning = ''
+            if (fileSize > 1024) {
+                sizeWarning = "Le fichier est trop volumineux."
+                logoDimensionsSpan.style.color='red'
+                isLogoTooBig=true
+            }else{
+                logoDimensionsSpan.style.color='black'
+                isLogoTooBig=false
+            }
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const img = new Image();
+                img.onload = () => {
+                    logoDimensionsSpan.textContent = ` ${img.width} x ${img.height} pixels, ${fileSize} ko. ${sizeWarning}`;
+                    logoSelectedImg.src = e.target.result
+                };
+                img.src = e.target.result;
+            }
+            reader.readAsDataURL(file);
+        } else {
+            logoSelectedImg.src = ''
+            logoDimensionsSpan.textContent = ''
+        }
+    })
+    logoForm.addEventListener('submit', e=>{
+        if (isLogoTooBig){
+            e.preventDefault()
+        }
+    })
+    //signature
+    const signatureInput = document.getElementById('signatureInput')
+    const signatureSelectedImg = document.getElementById('signatureSelectedImg');
+    const signatureDimensionsSpan = document.getElementById('signatureDimensionsSpan');
+    const signatureForm = document.getElementById('signatureForm');
+    let isSignatureTooBig=false
+    signatureInput.addEventListener('click', e => {
+        const alertMessage = document.getElementById('alertMessage')
+        if(alertMessage){
+            alertMessage.remove()
+        }
+    })
+    signatureInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (file) {
+            const fileSize = Math.round((e.target.files[0].size / 1024) * 100) / 100;
+            let sizeWarning = ''
+            if (fileSize > 1024) {
+                sizeWarning = "Le fichier est trop volumineux."
+                signatureDimensionsSpan.style.color='red'
+                isSignatureTooBig=true
+            }else{
+                signatureDimensionsSpan.style.color='black'
+                isSignatureTooBig=false
+            }
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const img = new Image();
+                img.onload = () => {
+                    signatureDimensionsSpan.textContent = ` ${img.width} x ${img.height} pixels, ${fileSize} ko. ${sizeWarning}`;
+                    signatureSelectedImg.src = e.target.result
+                };
+                img.src = e.target.result;
+            }
+            reader.readAsDataURL(file);
+        } else {
+            signatureSelectedImg.src = ''
+            signatureDimensionsSpan.textContent = ''
+        }
+    })
+    signatureForm.addEventListener('submit', e=>{
+        if (isSignatureTooBig){
+            e.preventDefault()
+        }
+    })
+</script>

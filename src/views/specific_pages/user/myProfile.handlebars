@@ -1,0 +1,38 @@
+{{>header}}
+<main>
+    {{>alert}}
+    <h1 class="text-center">Votre profil :</h1>
+    <div class="d-flex justify-content-evenly">
+        <div>
+            <h3>{{user.firstname}} {{user.lastname}}</h3>
+            {{#if_equal user.profile 'admin'}}
+                <p>Vous êtes un administrateur.</p>
+            {{else}}
+                <p>Vous êtes inscrit depuis le {{display_date user.created_at}}.</p>
+            {{/if_equal}}
+            <p>Adresse couriel : {{user.email}} </p>
+            <a href="/my-profile/update"><button class="btn btn-outline-dark">Mettre à jour vos informations</button></a>
+        </div>
+        <div>
+            {{#if user.logoExists}}
+                <p>Logo associé à vos documents : </p>
+                {{!-- <img src="{{user.logo}}" width="150px"> --}}
+                <img src="/uploads/logo/{{user.id}}.png" alt="logo" width="300px">
+            {{else}}
+                <p>Logo à afficher sur vos documents : <em>Pas de logo.</em></p>
+            {{/if}}
+            <div class="mt-5"></div>
+            {{#if user.signatureExists}}
+                <p>Signature associé à vos documents : </p>
+                <img src="/uploads/signature/{{user.id}}.png" alt="logo" width="100px">
+            {{else}}
+                <p>Signature à afficher sur vos documents : <em>Pas de Signature.</em></p>
+            {{/if}}
+            <div class="mt-4">
+                <a href="/my-profile/image-update">
+                    <button class="btn btn-outline-dark">Mettre à jour votre logo ou votre signature</button>
+                </a>
+            </div>
+        </div>
+    </div>
+</main>

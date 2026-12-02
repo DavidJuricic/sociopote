@@ -1,0 +1,43 @@
+{{>header}}
+<main>
+    <h1>Mettez à jour vos informations</h1>
+    {{>alert}}
+    <p>Adresse courriel : {{user.email}}. <a href="/my-profile/email-update">Mettre à jour</a></p>
+    <p>Vous pouvez aussi <a href="/my-profile/pw-update">changer votre mot de passe</a></p>
+    <form action="/my-profile/update" method="post" class="border p-3">
+        {{>antiCsrfHiddenInput}}
+        {{!-- <fieldset class="mb-3" >
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="civility" id="inlineRadio1" value="M" 
+                    {{#if_equal user.civility 'M'}}checked{{/if_equal}}>
+                <label class="form-check-label" for="inlineRadio1">M</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="civility" id="inlineRadio2" value="Mme"
+                    {{#if_equal user.civility 'Mme'}}checked{{/if_equal}}>
+                <label class="form-check-label" for="inlineRadio2">Mme</label>
+            </div>
+        </fieldset> --}}
+        <div class="mb-3">
+            <label for="firstnameInput" class="form-label">Prénom</label>
+            <input name="firstname" class="form-control" id="firstnameInput" required value="{{user.firstname}}" >
+        </div>
+        <div class="mb-3">
+            <label for="lastnameInput" class="form-label">Nom</label>
+            <input name="lastname" class="form-control" id="lastnameInput" required value="{{user.lastname}}" >
+        </div>
+
+        {{!-- <div id="addingAddresse">
+            <p>entrez une adresse</p>
+            <input name="street" class="form-control mb-3" placeholder="Rue" >
+            <input name="complement" class="form-control mb-3" placeholder="Complément" >
+            <input name="city" class="form-control mb-3" placeholder="Ville" >
+            <input name="zipcode" class="form-control mb-3" placeholder="Code postal" >
+        </div> --}}
+        <button type="submit" class="btn btn-primary" >Envoyer</button>
+        <a class="btn btn-secondary" href="/my-profile">Annuler</a>
+        <span class="form-text"></span>
+    </form>
+    <p><a href="/my-profile/delete?ui={{user.id}}">Supprimer mon compte</a></p>
+    
+</main>

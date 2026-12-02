@@ -1,0 +1,9 @@
+{{>header}}
+<main>
+    {{>alert}}
+    <h1>Tableau de bord d'administration</h1>
+    <p>Il y a au total {{usersOverview.total_rows}} utilisateurs ;</p>
+    <p>{{usersOverview.unconfirmed_rows}} d'entre eux n'ont pas confirmé leur compte.</p>
+    <p>{{usersOverview.client_rows}} des utilisateurs sont des clients.</p>
+    <p>Il y a {{usersOverview.created_last_week_rows}} nouveaux utilisateurs cette semaine.</p>
+</main>

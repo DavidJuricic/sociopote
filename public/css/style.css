@@ -1,0 +1,73 @@
+:root {
+  --mainColor: rgb(173, 249, 202)
+    /*#346344#a9f6b2*/
+  ;
+  --mainColor2: rgb(224, 235, 230);
+  /*#d1e7db*/
+  /*#d1e7dd*/
+  /* --mainColor: #d4dce3; */
+  /*background-color:var(--mainColor);*/
+}
+
+header {
+  padding-left: 35px;
+  padding-right: 35px;
+  background: var(--mainColor);
+  background: linear-gradient(0deg, var(--mainColor) 0%, var(--mainColor2) 50%, var(--mainColor) 100%);
+  /*#e3f0f7;*/
+}
+
+main {
+  max-width: 1300px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/*sidebar si existant*/
+.navAndMain {
+  display: flex;
+}
+
+.sidebar {
+  /*background-color: rgb(220, 248, 220);*/
+
+  background-color: #deece5;
+  height: 100vh;
+  box-shadow: 0px 4px 7px 0px rgba(94, 94, 94, 1);
+  padding: 30px;
+}
+
+/*spinner*/
+#spinnerElt {
+display: block;
+width:16px;
+margin:0 auto;
+}
+
+/*#spinnerElt {
+  font-size: large;
+  display: flex;
+  justify-content: center;
+  height: 35px;
+}*/
+/*
+@keyframes rotateSpinner {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#spinnerElt::before {
+  transform-origin: 9px 8px;
+  animation: rotateSpinner infinite 1s linear;
+}*/
+#spinnerDiv{
+  height:35px;
+}
+.updateIconTd{
+  cursor:pointer;
+}

@@ -1,0 +1,14 @@
+{{>header}}
+<main>
+    <h1>Mettez à jour votre adresse courriel</h1>
+    {{>alert}}
+    <form action="/my-profile/email-update" method="post" class="border p-3">
+        {{>antiCsrfHiddenInput}}
+        <input name="email" type="email" class="form-control" id="InputEmail1" aria-describedby="emailHelp" 
+                max="120" required placeholder="Nouvelle adresse courriel">
+        <div id="emailHelp" class="form-text pb-3">Nous ne partagerons jamais votre adresse courriel avec un tier</div>
+        <button type="submit" class="btn btn-primary" >Mettre à jour</button>
+        <span class="form-text">Vous receverez un courriel contenant un lien à suivre pour valider votre nouvelle adresse courriel.</span>
+    </form>
+    
+</main>

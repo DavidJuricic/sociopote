@@ -1,0 +1,38 @@
+{{>header}}
+<main>
+    <h1>Changement de mot de passe</h1>
+    {{>alert}}
+    <form action="/my-profile/pw-update" method="post" id="passwordForm">
+        {{>antiCsrfHiddenInput}}
+        <input type="hidden" name="ui" id="champCache" value="{{ui}}">
+        <div class="border p-3 mb-3">
+            <label for="inputPassword5" class="form-label">Entrez votre mot de passe actuel :</label>
+            <input name="password" type="password" id="inputPassword5" class="form-control" aria-describedby="passwordHelpBlock" min="8" max="20" 
+            required>
+            <div id="passwordHelpBlock" class="form-text mb-3"></div>
+
+            <label for="inputNewPassword1" class="form-label">Entrez un nouveau mot de passe :</label>
+            <input name="new_password" type="password" id="inputNewPassword1" class="form-control" aria-describedby="passwordHelpBlock" min="8" max="20" 
+            required>
+            <div id="passwordHelpBlock" class="form-text">
+                Doit être long de 8-20 charactères, et contenir au moins un chiffre et une lettre.
+            </div>
+            <label for="inputNewPassword2" class="form-label">Entrez de nouveau le nouveau mot de passe :</label>
+            <input type="password" id="inputNewPassword2" class="form-control" aria-describedby="passwordHelpBlock" min="8" max="20" 
+            required>
+            <div id="passwordHelpBlock" class="form-text"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" >Envoyer</button>
+    </form>
+</main>
+<script>
+    document.getElementById('passwordForm').addEventListener('submit', function(event) {
+        const password1 = document.getElementById('inputNewPassword1').value;
+        const password2 = document.getElementById('inputNewPassword2').value;
+        if (password1 !== password2) {
+            alert("Les mots de passe ne correspondent pas. Veuillez réessayer.");
+            event.preventDefault(); // Bloque la soumission du formulaire
+        }
+    });
+</script>
