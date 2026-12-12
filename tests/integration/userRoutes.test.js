@@ -90,7 +90,7 @@ describe('Test de la route POST /register', () => {
         expect(sentEmails.length).toBe(1);
         // and it should match the to address
         expect(sentEmails[0].to).toBe(confirmedProfileEmail);
-        expect(sentEmails[0].subject).toBe('Inscription sur Psychopote');
+        expect(sentEmails[0].subject).toBe('Inscription sur Sociopote');
         expect(sentEmails[0].text).toContain('veuillez suivre sur ce lien pour valider votre inscription');
         //extraire le lien de validation, /verify-email?ui=${user_id}&to=${verifToken}
         emailQueryString = getTestHtmlText(sentEmails[0].text, '/verify-email?', 'Si le lien n')
@@ -115,7 +115,7 @@ describe('Test de la route GET /verify-email', () => {
           .expect(200)
           .end((err, res) => {
             if (err) return done(err);
-            const text1 = `Psychopote`
+            const text1 = `Sociopote`
             if (!res.text.includes(text1)) {
               return done(new Error(`Le texte "${text1}" n'a pas été trouvé dans la réponse.`))
             }

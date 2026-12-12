@@ -4,17 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{title}}</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+  
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon40.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/css/bootstrap.min.css">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
-
-
   {{#if_equal "home" title}}<link rel="stylesheet" href="/css/home.css">{{/if_equal}}
+  {{#if_equal "Mes photos" title}}<link rel="stylesheet" href="/css/photos.css">{{/if_equal}}
+
 
 </head>
 <body>
   {{{body}}}
+
   {{!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script> --}}
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/js/bootstrap.bundle.min.js"></script>
   <script>
@@ -24,6 +30,6 @@
         return new bootstrap.Tooltip(tooltipTriggerEl);
     });
   </script>
-  <script src="/js/headerInfo.js"></>
+  <script src="/js/headerInfo.js"></script>
 </body>
 </html>

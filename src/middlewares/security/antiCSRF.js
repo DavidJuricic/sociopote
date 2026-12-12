@@ -56,6 +56,6 @@ exports.checkCsrfTokens = (req, res, next)=>{
         if(req.originalUrl.startsWith('/api')){
             return res.status(401).send({ message: `Authentication issue` });
         }
-        return res.render('home', { title: "home", alert: {level:'danger', message:"Nous avons détecté un problème. Veuillez réessayer plus tard."} })
+        return res.render('pages/home', { title: "home", alert: {level:'danger', message:"Nous avons détecté un problème. Veuillez réessayer plus tard."} })
     }
 }

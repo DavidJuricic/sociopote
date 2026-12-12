@@ -1,0 +1,20 @@
+{{>headers/header}}
+<main id="section1">
+    {{>components/alert}}
+    <h1>Galerie</h1>
+    <div class="haut-de-page">
+        <p>Toutes vos photos</p>
+        <a href="/add-photo" class="title-bar-btn"><i class="fa-solid fa-plus"></i> Ajouter une photo</a>
+    </div>
+    <section>
+        <div class="gallery">
+            {{#each photosWithUrls}}
+            <div class="gallery-item">
+                <img src="{{this.url}}" alt="">
+                <p>{{this.legend}}</p>
+            </div>
+            {{/each}}
+        </div>
+    </section>
+</main>
+{{>footer}}

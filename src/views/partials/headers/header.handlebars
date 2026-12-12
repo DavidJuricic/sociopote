@@ -1,0 +1,40 @@
+<header>
+<div class="title-bar">
+  <div class="title">
+    <img src="/images/logo-sociopote.png" alt="" width="63" >
+    <a class="" href="/"><h1>Sociopote</h1></a>
+  </div>
+  <div class="login-info">
+    <div id="unloggedUser">
+      <a href="/register" class="title-bar-btn">S'inscrire</a>
+      <a href="/login" class="title-bar-btn">
+        <i class="fa-solid fa-arrow-right-to-bracket"></i>
+        <span>Se connecter</span>
+      </a>
+    </div>
+    <div id="loggedUser" hidden>
+      <a href="/my-profile" class="title-bar-btn" id="headerGreeting">Bonjour</a>
+      <a href="/unlog"  class="title-bar-btn" >
+        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        <span>Se déconnecter</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+  <nav class="main-navbar">
+    <a href="/home" {{#starts_with url "/home"}}class="active" aria-current="page"{{/starts_with}}>
+      <i class="fa-solid fa-house"></i><span class="nav-text">Acceuil</span>
+    </a>
+    <a href="/my-photos" {{#starts_with url "/my-photos"}}class="active" aria-current="page"{{/starts_with}}>
+      <i class="fa-solid fa-image"></i><span class="nav-text">Photos</span>
+    </a>
+    <a href="/my-friends" {{#starts_with url "/my-friends"}}class="active" aria-current="page"{{/starts_with}}>
+      <i class="fa-solid fa-users"></i><span class="nav-text">Amis</span>
+    </a>
+    <a href="/my-profile" {{#starts_with url "/my-profile"}}class="active" aria-current="page"{{/starts_with}}>
+      <i class="fa-solid fa-user"></i><span class="nav-text">Profil</span>
+    </a>
+  </nav>
+
+</header>

@@ -14,13 +14,13 @@ cloudinary.config({
   api_secret: "vYdX-J1wYpfnAiIv-QgOSqvEJoU"
 });
 exports.registerPrint = (req, res) => {
-  res.render('specific_pages/user/register', { title: "register" });
+  res.render('pages/user/register', { title: "register" });
 }
 exports.registerProcess = async (req, res) => {
   try {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-      return res.render('specific_pages/user/register', {
+      return res.render('pages/user/register', {
         title: "register",
         alert: { level: 'danger', message: errors.array().map(e => e.msg).join(' - ') }
       });
@@ -32,7 +32,7 @@ exports.registerProcess = async (req, res) => {
     const emailIsAvailable = await User.isEmailAvailable(email)
 
     if (!emailIsAvailable) {
-      return res.render('specific_pages/user/register', {
+      return res.render('pages/user/register', {
         title: "register",
         alert: { level: 'danger', message: `L'adresse email "${email}" est déjà utilisée ! Si vous pensez qu'il s'agit d'une erreur, veuillez contacter le support.` }
       })
@@ -44,12 +44,12 @@ exports.registerProcess = async (req, res) => {
     //4. mettre dans tables des token de la bdd : token, user-id, date, et date d'expiration
     await User.createEmailToken(user_id, verifToken, "email_verif")
     //5. envoyer email
-    const emailBody = `Bonjour ${firstname} ${lastname}, veuillez suivre sur ce lien pour valider votre inscription sur la plateforme Psychopote :
+    const emailBody = `Bonjour ${firstname} ${lastname}, veuillez suivre sur ce lien pour valider votre inscription sur la plateforme Sociopote :
         
     ${process.env.SITE_URL || 'localhost:9000'}/verify-email?ui=${user_id}&to=${verifToken}
     
     Si le lien n'est pas cliquable, veuillez le copier-coller dans la barre d'adresse de votre navigateur.`
-    const info = await emailManage.send(email, 'Inscription sur Psychopote', emailBody)
+    const info = await emailManage.send(email, 'Inscription sur Sociopote', emailBody)
     //7. nettoyer bdd des profiles non vérifiés périmés avec created_at
     try {
       await User.cleanOutdatedProfiles()
@@ -60,7 +60,7 @@ exports.registerProcess = async (req, res) => {
       console.log('nettoyage vieux tokens', err)
     }
     //6. orienter vers page acceuil + message succès vérifiez vos email
-    res.render('specific_pages/user/register', {
+    res.render('pages/user/register', {
       title: "register", alert: {
         level: 'success',
         message: 'Un courriel de vérification vous a été envoyé. Pensez à vérifier vos courriels indésirables.'
@@ -68,7 +68,7 @@ exports.registerProcess = async (req, res) => {
     });
   } catch (err) {
     console.log('controller---', err)
-    res.render('specific_pages/user/register', {
+    res.render('pages/user/register', {
       title: "register",
       alert: { level: 'danger', message: 'Quelque chose s\'est mal passé, veuillez reessayer plus tard...' }
     });
@@ -96,14 +96,14 @@ exports.emailVerify = async (req, res) => {
   }
 }
 exports.loginPrint = (req, res) => {
-  res.render('specific_pages/user/login', { title: "login" });
+  res.render('pages/user/login', { title: "login" });
 }
 
 exports.loginProcess = async (req, res) => {
   try {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-      return res.render('specific_pages/user/login', {
+      return res.render('pages/user/login', {
         title: "login",
         alert: { level: 'danger', message: errors.array().map(e => e.msg).join(' - ') }
       })
@@ -112,14 +112,14 @@ exports.loginProcess = async (req, res) => {
     const { email, password } = cleanedBody
     const bddUser = await User.getUserByEmail(email)
     if (bddUser === undefined) {
-      return res.render('specific_pages/user/login', {
+      return res.render('pages/user/login', {
         title: "login",
         alert: { level: 'danger', message: "Email inconnu." }
       });
     }
     //1. vérifier que l'utilisateur n'est pas bloqué
     if (User.isBlocked(bddUser)) {
-      return res.render('specific_pages/user/login', {
+      return res.render('pages/user/login', {
         title: "login",
         alert: {
           level: 'warning',
@@ -134,7 +134,7 @@ exports.loginProcess = async (req, res) => {
     if (!idsAreCorrect) {
       await User.loginFailed(bddUser, attemptLimit)
       //4. et revoyer msg d'échec
-      return res.render('specific_pages/user/login', {
+      return res.render('pages/user/login', {
         title: "login",
         alert: { level: 'danger', message: "Problème d'authentification. Vérifiez vos identifiants." }, bddUser, attemptLimit
       });
@@ -143,7 +143,7 @@ exports.loginProcess = async (req, res) => {
     await User.reinitFailedAttempts(bddUser)
     //5.5 Si l'utilisateur n'a pas encore fait valider son compte, lui signaler avec une alerte
     if (!bddUser.confirmed_at) {
-      return res.render('specific_pages/user/login', {
+      return res.render('pages/user/login', {
         title: "login",
         alert: {
           level: 'warning', message:
@@ -177,7 +177,7 @@ exports.loginProcess = async (req, res) => {
     res.redirect(`home?alert=logged-in&fi=${firstname}&la=${lastname}`);
   } catch (err) {
     console.log('--- erreur :', err)
-    return res.render('specific_pages/user/login', { title: "login", alert: { level: 'danger', message: "Quelque chose s'est mal passé, veuillez réessayer plus tard..." } })
+    return res.render('pages/user/login', { title: "login", alert: { level: 'danger', message: "Quelque chose s'est mal passé, veuillez réessayer plus tard..." } })
   }
 }
 
@@ -207,7 +207,7 @@ exports.profilePrint = async (req, res) => {
       if (fs.existsSync(filePathSignature))
         user.signatureExists = true;
     }
-    res.render('specific_pages/user/myProfile', {
+    res.render('pages/user/myProfile', {
       title: "profile",
       user
     })
@@ -217,13 +217,13 @@ exports.profilePrint = async (req, res) => {
 }
 
 exports.recoverLoginPrint = (req, res) => {
-  return res.render('specific_pages/user/recoverLogin', { title: "recover login", captcha: Captcha.generate() })
+  return res.render('pages/user/recoverLogin', { title: "recover login", captcha: Captcha.generate() })
 }
 exports.recoverLoginProcess = async (req, res) => {
   try {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-      return res.render('specific_pages/user/recoverLogin', {
+      return res.render('pages/user/recoverLogin', {
         title: "recover login",
         alert: { level: 'danger', message: errors.array().map(e => e.msg).join(' - ') },
         captcha: Captcha.generate()
@@ -234,7 +234,7 @@ exports.recoverLoginProcess = async (req, res) => {
     const { email, captcha, captchaResult } = cleanedBody
     //0. verifier captcha
     if (!Captcha.check(captcha, captchaResult)) {
-      return res.render('specific_pages/user/recoverLogin', {
+      return res.render('pages/user/recoverLogin', {
         title: "recover login",
         alert: { level: 'danger', message: "La réponse à l'opération est incorrect. Veuillez réessayer." },
         captcha: Captcha.generate()
@@ -243,7 +243,7 @@ exports.recoverLoginProcess = async (req, res) => {
     //1. verifier avec email que l'utilisateur existe et prendre nom prénom id...
     const user = await User.getUserByEmail(email)
     if (!user) {
-      return res.render('specific_pages/user/recoverLogin', {
+      return res.render('pages/user/recoverLogin', {
         title: "recover login",
         alert: { level: 'danger', message: 'adresse courriel inconnue. Vérifiez vos identifiants.' },
         captcha: Captcha.generate()
@@ -254,12 +254,12 @@ exports.recoverLoginProcess = async (req, res) => {
     //3. mettre dans tables des token de la bdd : token, user-id, date, et date d'expiration
     await User.createEmailToken(user.id, verifToken, "password_reset")
     //4. envoyer email
-    const emailBody = `Bonjour ${user.firstname} ${user.lastname}, veuillez suivre sur ce lien pour réinitialiser votre mot de passe sur la plateforme Psychopote :
+    const emailBody = `Bonjour ${user.firstname} ${user.lastname}, veuillez suivre sur ce lien pour réinitialiser votre mot de passe sur la plateforme Sociopote :
         
     ${process.env.SITE_URL || 'localhost:9000'}/new-pw?ui=${user.id}&to=${verifToken}
     
     Si le lien n'est pas cliquable, veuillez le copier-coller dans la barre d'adresse de votre navigateur.`
-    const info = await emailManage.send(email, 'Réinitialisez votre mot de passe sur Psychopote', emailBody)
+    const info = await emailManage.send(email, 'Réinitialisez votre mot de passe sur Sociopote', emailBody)
     //5. afficher message succes
     res.redirect('/home?alert=recover-email');
     //6. nettoyer bdd des profiles non vérifiés périmés avec created_at
@@ -273,7 +273,7 @@ exports.recoverLoginProcess = async (req, res) => {
     }
   } catch (err) {
     console.log('--recoverLogin', err)
-    res.render('specific_pages/user/recoverLogin', {
+    res.render('pages/user/recoverLogin', {
       title: "recover login",
       alert: { level: 'danger', message: "Quelque chose s'est mal passé, veuillez réessayer plus tard..." },
       captcha: Captcha.generate()
@@ -293,7 +293,7 @@ exports.newPWPrint = async (req, res) => {
     const user = await User.getUserById(user_id)
     if (!user) throw new error('user not found')
     //3. afficher form
-    return res.render('specific_pages/user/newPassword', { title: "New password", ui: user_id, user })
+    return res.render('pages/user/newPassword', { title: "New password", ui: user_id, user })
   } catch (err) {
     console.log('erreur : --- ', err)
     return res.redirect('/home?alert=error')
@@ -303,7 +303,7 @@ exports.newPWProcess = async (req, res) => {
   try {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-      return res.render('specific_pages/user/newPassword', {
+      return res.render('pages/user/newPassword', {
         title: "New password",
         alert: { level: 'danger', message: errors.array().map(e => e.msg).join(' - ') }
       });
@@ -317,7 +317,7 @@ exports.newPWProcess = async (req, res) => {
     //2. re-vérifier que user_id a bien un token de nouveau mp
     const bddToken = await checkUserGotToken(ui, 'password_reset')
     if (!bddToken.valid) {
-      return res.render('home?alert=form-error')
+      return res.render('pages/home?alert=form-error')
     }
     //3. màj MP
     const affectedRows = await User.setNewPW(ui, password)
@@ -340,17 +340,17 @@ exports.updatePrint = async (req, res) => {
       if (typeof user[key] === 'string')
         user[key] = he.decode(user[key]);
     }
-    res.render('specific_pages/user/update', { title: "Profile update", user });
+    res.render('pages/user/update', { title: "Profile update", user });
   } catch (err) {
     console.log('--- erreur :', err)
-    return res.render('specific_pages/user/login?alert=error')
+    return res.render('pages/user/login?alert=error')
   }
 }
 exports.updateProcess = async (req, res) => {
   try {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-      return res.render('specific_pages/user/update', {
+      return res.render('pages/user/update', {
         title: "Update",
         alert: { level: 'danger', message: errors.array().map(e => e.msg).join(' - ') }
       });
@@ -372,10 +372,10 @@ exports.emailUpdatePrint = (req, res) => {
   try {
     const user = res.locals.user
     if (!user) throw new Error('model : user not found')
-    res.render('specific_pages/user/emailUpdate', { title: "Email update", user });
+    res.render('pages/user/emailUpdate', { title: "Email update", user });
   } catch (err) {
     console.log('--- erreur :', err)
-    return res.render('specific_pages/user/emailUpdate', {
+    return res.render('pages/user/emailUpdate', {
       title: "Email update", alert: {
         level: 'danger',
         message: "Quelque chose s'est mal passé, veuillez réessayer plus tard..."
@@ -389,7 +389,7 @@ exports.emailUpdateProcess = async (req, res) => {
     if (!user) throw new Error('model : user not found')
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-      return res.render('specific_pages/user/emailUpdate', {
+      return res.render('pages/user/emailUpdate', {
         title: "Email update",
         alert: { level: 'danger', message: errors.array().map(e => e.msg).join(' - ') }
       });
@@ -399,20 +399,20 @@ exports.emailUpdateProcess = async (req, res) => {
     const bddUser = await User.getUserById(res.locals.user.id)
     if (!user) throw new Error('model : user not found')
     if (newEmail === bddUser.email) {
-      return res.render('specific_pages/user/emailUpdate', {
+      return res.render('pages/user/emailUpdate', {
         title: "Email update",
         alert: { level: 'warning', message: "La nouvelle adresse courriel est la même que celle déjà enregistée..." }
       });
     }
     let verifToken = crypto.randomBytes(16).toString('hex')
     await User.createEmailToken(user.id, verifToken, "email_verif", newEmail)
-    const emailBody = `Bonjour ${user.firstname} ${user.lastname}, veuillez suivre sur ce lien pour valider votre changement de mot de passe sur la plateforme Psychopote :
+    const emailBody = `Bonjour ${user.firstname} ${user.lastname}, veuillez suivre sur ce lien pour valider votre changement de mot de passe sur la plateforme Sociopote :
         
     ${process.env.SITE_URL || 'localhost:9000'}/my-profile/validate-new-email?ui=${user.id}&to=${verifToken}
     
     Si le lien n'est pas cliquable, veuillez le copier-coller dans la barre d'adresse de votre navigateur.`
     const info = await emailManage.send(newEmail, `Changement d'adresse courriel`, emailBody)
-    res.render('specific_pages/user/emailUpdate', {
+    res.render('pages/user/emailUpdate', {
       title: "My profile", user, alert: {
         level: 'success',
         message: "Un courriel de vérification vous a été envoyé à votre nouvelle adresse courriel. Veuillez le suivre pour valider la modification."
@@ -420,7 +420,7 @@ exports.emailUpdateProcess = async (req, res) => {
     });
   } catch (err) {
     console.log('--- erreur :', err)
-    return res.render('specific_pages/user/emailUpdate', {
+    return res.render('pages/user/emailUpdate', {
       title: "Email update", alert: {
         level: 'danger',
         message: "Quelque chose s'est mal passé, veuillez réessayer plus tard..."
@@ -461,7 +461,7 @@ exports.pwUpdatePrint = async (req, res) => {
   try {
     const user = res.locals.user
     if (!user) throw new Error('model : user not found')
-    res.render('specific_pages/user/pwUpdate', {
+    res.render('pages/user/pwUpdate', {
       title: "PW update",
       user
     })
@@ -475,7 +475,7 @@ exports.pwUpdateProcess = async (req, res) => {
     //1. validator   
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-      return res.render('specific_pages/user/update', {
+      return res.render('pages/user/update', {
         title: "Update",
         alert: { level: 'danger', message: errors.array().map(e => e.msg).join(' - ') }
       });
@@ -488,7 +488,7 @@ exports.pwUpdateProcess = async (req, res) => {
     const affectedRows = await User.setNewPW(user.id, new_password)
     //4. envoyer email d'information
     const emailBody = `Bonjour ${user.firstname} ${user.lastname}, 
-    Votre mot de passe sur la plateform Psychopote a été changé. Si ce n'ai pas vous, veuillez contacter dès que possible le support.`
+    Votre mot de passe sur la plateform Sociopote a été changé. Si ce n'ai pas vous, veuillez contacter dès que possible le support.`
     const info = await emailManage.send(user.email, `Changement de mot de passe`, emailBody)
     //5.deconnexion
     res.clearCookie('accessToken')
@@ -505,7 +505,7 @@ exports.delete = (req, res) => {
   try {
     const user = res.locals.user
     if (!user) throw new Error('model : user not found')
-    res.render('specific_pages/user/delete', {
+    res.render('pages/user/delete', {
       title: "Delete account",
       ui: user.id
     })
@@ -519,7 +519,7 @@ exports.deleteConfirmed = async (req, res) => {
     //1. comparer les identifiants du user
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-      return res.render('specific_pages/user/delete', {
+      return res.render('pages/user/delete', {
         title: "Delete account",
         alert: { level: 'danger', message: errors.array().map(e => e.msg).join(' - ') }
       });
@@ -567,13 +567,13 @@ exports.imageUpdateProcess = async (req, res) => {
   try {
     //1. récupérer donnée traitées par Multer
     if (req.fileValidationError) {
-      return res.render('specific_pages/user/imageUpdate', {
+      return res.render('pages/user/imageUpdate', {
         title: "Image update",
         alert: { level: 'danger', message: req.fileValidationError }
       });
     } else if (!req.file) {
       //res.locals.act = req.body.act
-      return res.render('specific_pages/user/imageUpdate', {
+      return res.render('pages/user/imageUpdate', {
         title: "Image update",
         alert: { level: 'danger', message: 'Aucun fichier n\'a été téléchargé.' }
       });
@@ -592,7 +592,7 @@ exports.imageUpdateProcess = async (req, res) => {
       path.join(uploadsRoot, imageType, `${userId}${path.extname(req.file.originalname).toLowerCase()}`),
       req.file.buffer
     );
-    res.render('specific_pages/user/imageUpdate', {
+    res.render('pages/user/imageUpdate', {
       title: "Image update",
       alert: { level: 'success', message: 'Votre image a été mise à jour.' }
     }); 
@@ -607,12 +607,12 @@ exports.imageUpdateProcess = async (req, res) => {
     //Remarque Cloudinary : on peu ajouter d'autres paramètre, tel que { width: 300, height: 200, crop: "fill" }, mais ces transformations sont limité à 25k/mois
     //une insertion compte pour une transfo, et avec les paramètres précédents ça fait 2 de plus !
     //Si une image existante a déjà le même id dans le répertoire de cloudinary, elle sera remplacée par la nouvelle image téléchargée
-    const uploadStream = cloudinary.v2.uploader.upload_stream({ folder: 'psychopote-logos', public_id: cloudinaryId },
+    const uploadStream = cloudinary.v2.uploader.upload_stream({ folder: 'Sociopote-logos', public_id: cloudinaryId },
       async (error, result) => {
         if (error) {
           //gérer réponse ici, car les erreurs ne peuvent pas etre propagées en dehors de la méthode cloudinary
           console.log(error)
-          res.render('specific_pages/user/logoUpdate', {
+          res.render('pages/user/logoUpdate', {
             title: "Logo update",
             alert: { level: 'danger', message: 'Il y a eu une erreur avec l\'hébergeur d\'image ; veuillez réessayer plus tard.' }
           });
@@ -627,13 +627,13 @@ exports.imageUpdateProcess = async (req, res) => {
             cloudinary.v2.uploader.destroy(cloudinaryId, function(error, result) {
               if(error){
                 console.log(error)
-                res.render('specific_pages/user/logoUpdate', {
+                res.render('pages/user/logoUpdate', {
                   title: "Logo update",
                   alert: { level: 'danger', message: 'Il y a eu une erreur avec l\'hébergeur d\'image.' }
                 });
               }else{
                 //gérer réponse
-                res.render('specific_pages/user/logoUpdate', {
+                res.render('pages/user/logoUpdate', {
                   title: "Logo update",
                   alert: { level: 'danger', message: 'Votre image n\'a pas pu être enregistrée. Vérifiez votre connexion.' }
                 });
@@ -647,7 +647,7 @@ exports.imageUpdateProcess = async (req, res) => {
     */
   } catch (err) {
     console.log('--- erreur :', err)
-    return res.render('specific_pages/user/imageUpdate', {
+    return res.render('pages/user/imageUpdate', {
       title: "Image update",
       alert: { level: 'danger', message: 'Il y a un eu problème. Vérifiez votre connexion ou réessayez plus tard.' }
     })

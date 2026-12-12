@@ -1,0 +1,31 @@
+{{>headers/header}}
+<main id="section1">
+    {{>components/alert}}
+    <h1>Mes amis</h1>
+    <p>Retrouve tes amis sur Sociopote</p>
+    <section>
+        <a href="/find-friend" class="title-bar-btn"><i class="fa-solid fa-user-plus"></i> Ajouter un ami</a>
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>Prénom</th>
+                    <th>Nom</th>
+                    <th>ajouté le</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each friends}}
+                <tr>
+                    <td>{{this.firstname}}</td>
+                    <td>{{this.lastname}}</td>
+                    <td>{{display_date this.created_at}}</td>
+                    <td><a href="/my-patients/delete/{{this.id}}"><i class="fa-solid fa-trash-can text-danger"></i></a>
+                    </td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </section>
+</main>
+{{>footer}}

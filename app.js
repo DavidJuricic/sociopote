@@ -42,7 +42,7 @@ const hbs = exphbs.create({
       return a.concat('',b);
     },
     starts_with: function (stringToCheck, prefix, options) {
-      if (stringToCheck.startsWith(prefix)) {
+      if (stringToCheck.startsWith(prefix) || (prefix === "/home" && stringToCheck === "/")) {
           return options.fn(this); // Si la chaîne commence par le préfixe, affiche le contenu HTML fourni
       } else {
           return options.inverse(this);
@@ -84,6 +84,14 @@ const homeRoutes = require('./src/routes/home.route.js');
 app.use('/', homeRoutes);
 const userRoutes = require('./src/routes/user.route.js');
 app.use('/', userRoutes);
+const documentationRoutes = require('./src/routes/documentation.route.js');
+app.use('/', documentationRoutes);
+const friendRoutes = require('./src/routes/friend.route.js');
+app.use('/', friendRoutes);
+const photoRoutes = require('./src/routes/photo.route.js');
+app.use('/', photoRoutes);
+const messageRoutes = require('./src/routes/message.route.js');
+app.use('/', messageRoutes);
 
 const adminRoutes = require('./src/routes/admin.route.js');
 app.use('/admin', adminRoutes);

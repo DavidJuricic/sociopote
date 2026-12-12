@@ -87,6 +87,12 @@ exports.redirectAccMessages = (req, res, next)=>{
                 message:"Pour des raisons de sécurité, cette action n'est plus valide. Veuillez recharger la page puis recommencer dans le temps imparti."
             }
             break
+        case "photo-updated":
+            res.locals.alert = {
+                level:'success', 
+                message:"Votre photo a bien été ajouté !"
+            }
+            break
      }
     next()
 }

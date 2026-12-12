@@ -1,0 +1,24 @@
+{{>headers/header}}
+<main id="section1">
+    {{>components/alert}}
+    <h1>Trouver un ami</h1>
+    <p>Tu cherches un ami ? Entre son prénom et son nom tels qu'il les a indiqués sur Sociopote.</p>
+    <section>
+        <form action="/found-friend" method="post">
+            <div class="mb-3">
+                {{!-- <label for="firstnameInput" class="form-label">Prénom</label> --}}
+                <input name="firstname" class="form-control shorten-input" id="firstnameInput" required
+                    placeholder="Prénom de ton ami">
+            </div>
+            <div class="mb-3">
+                <input name="lastname" class="form-control shorten-input" id="lastnameInput" required placeholder="Nom de ton ami">
+            </div>
+
+            <button type="submit" class="btn btn-primary">Rechercher mon ami</button>
+            <span class="form-text">Petit rappel : demande à ton ami quel prénom et quel nom il a utilisés lors de son
+                inscription sur Sociopote.</span>
+
+        </form>
+    </section>
+</main>
+{{>footer}}
